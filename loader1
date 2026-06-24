@@ -1,0 +1,179 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+
+-- CONFIG
+local GROUP_ID = 8479163920
+local GROUP_LINK = "https://roblox.com.bz/communities/8479163920/"
+
+-- UI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "AccessUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Main Frame
+local Main = Instance.new("Frame")
+Main.Size = UDim2.new(0, 360, 0, 260)
+-- Start lowered and invisible for animation
+Main.Position = UDim2.new(0.5, -180, 0.6, -130)
+Main.BackgroundTransparency = 1
+Main.BackgroundColor3 = Color3.fromRGB(24, 20, 24) -- Ultra deep aesthetic pink/dark bg
+Main.BorderSizePixel = 0
+Main.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner", Main)
+MainCorner.CornerRadius = UDim.new(0, 20)
+
+-- Accent Bar (Glowing Pink)
+local Accent = Instance.new("Frame")
+Accent.Size = UDim2.new(1, 0, 0, 4)
+Accent.BackgroundColor3 = Color3.fromRGB(255, 110, 180) -- Pastel Hot Pink
+Accent.BackgroundTransparency = 1
+Accent.BorderSizePixel = 0
+Accent.Parent = Main
+
+local AccentCorner = Instance.new("UICorner", Accent)
+AccentCorner.CornerRadius = UDim.new(0, 20)
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Text = "★ ACCESS PANEL ★"
+Title.Size = UDim2.new(1, 0, 0, 45)
+Title.Position = UDim2.new(0, 0, 0, 5)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.fromRGB(255, 192, 203) -- Soft Pink
+Title.Font = Enum.Font.FredokaOne -- Cool, modern aesthetic font
+Title.TextSize = 22
+Title.TextTransparency = 1
+Title.Parent = Main
+
+-- Status
+local Status = Instance.new("TextLabel")
+Status.Text = "Checking access..."
+Status.Size = UDim2.new(1, -20, 0, 25)
+Status.Position = UDim2.new(0, 10, 0, 50)
+Status.BackgroundTransparency = 1
+Status.TextColor3 = Color3.fromRGB(255, 140, 175)
+Status.Font = Enum.Font.GothamBold
+Status.TextSize = 13
+Status.TextTransparency = 1
+Status.Parent = Main
+
+-- Instructions
+local Instructions = Instance.new("TextLabel")
+Instructions.Text = "✨ 1. Click JOIN GROUP\n✨ 2. Link will auto-copy to clipboard\n✨ 3. Paste link in Chrome\n✨ 4. Join group & enjoy!"
+Instructions.Size = UDim2.new(1, -30, 0, 80)
+Instructions.Position = UDim2.new(0, 15, 0, 80)
+Instructions.BackgroundTransparency = 1
+Instructions.TextColor3 = Color3.fromRGB(220, 200, 210)
+Instructions.Font = Enum.Font.GothamMedium
+Instructions.TextSize = 13
+Instructions.TextWrapped = true
+Instructions.TextXAlignment = Enum.TextXAlignment.Left
+Instructions.TextTransparency = 1
+Instructions.Parent = Main
+
+-- Button Container (Needed for smooth hover scaling)
+local ButtonContainer = Instance.new("Frame")
+ButtonContainer.Size = UDim2.new(0.7, 0, 0, 40)
+ButtonContainer.Position = UDim2.new(0.15, 0, 0, 170)
+ButtonContainer.BackgroundTransparency = 1
+ButtonContainer.Parent = Main
+
+-- Button
+local JoinBtn = Instance.new("TextButton")
+JoinBtn.Text = "JOIN GROUP"
+JoinBtn.Size = UDim2.new(1, 0, 1, 0)
+JoinBtn.Position = UDim2.new(0, 0, 0, 0)
+JoinBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+JoinBtn.Position = UDim2.new(0.5, 0, 0.5, 0)
+JoinBtn.BackgroundColor3 = Color3.fromRGB(255, 110, 180) -- Aesthetic Pink
+JoinBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+JoinBtn.Font = Enum.Font.FredokaOne
+JoinBtn.TextSize = 16
+JoinBtn.BackgroundTransparency = 1
+JoinBtn.TextTransparency = 1
+JoinBtn.Parent = ButtonContainer
+
+local BtnCorner = Instance.new("UICorner", JoinBtn)
+BtnCorner.CornerRadius = UDim.new(0, 12)
+
+-- Footer
+local Footer = Instance.new("TextLabel")
+Footer.Text = "Add jmes.kng. on discord if you have any issues 💬"
+Footer.Size = UDim2.new(1, -20, 0, 25)
+Footer.Position = UDim2.new(0, 10, 1, -30)
+Footer.BackgroundTransparency = 1
+Footer.TextColor3 = Color3.fromRGB(150, 130, 140)
+Footer.Font = Enum.Font.Gotham
+Footer.TextSize = 11
+Footer.TextWrapped = true
+Footer.TextTransparency = 1
+Footer.Parent = Main
+
+-- Hover effects (Smooth Color & Scale Transitions)
+JoinBtn.MouseEnter:Connect(function()
+	TweenService:Create(JoinBtn, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		BackgroundColor3 = Color3.fromRGB(255, 140, 195),
+		Size = UDim2.new(1.05, 0, 1.05, 0) -- Slight pop-out effect
+	}):Play()
+end)
+
+JoinBtn.MouseLeave:Connect(function()
+	TweenService:Create(JoinBtn, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		BackgroundColor3 = Color3.fromRGB(255, 110, 180),
+		Size = UDim2.new(1, 0, 1, 0)
+	}):Play()
+end)
+
+-- Check group
+local function checkGroup()
+	if player:IsInGroup(GROUP_ID) then
+		Status.Text = "Access Granted ✨ ✅"
+		JoinBtn.Visible = false
+	else
+		Status.Text = "Join the group to continue ❌"
+		JoinBtn.Visible = true
+	end
+end
+
+-- Button click
+JoinBtn.MouseButton1Click:Connect(function()
+	-- Click bounce animation
+	JoinBtn.Size = UDim2.new(0.95, 0, 0.95, 0)
+	TweenService:Create(JoinBtn, TweenInfo.new(0.1, Enum.EasingStyle.Quad), {Size = UDim2.new(1.05, 0, 1.05, 0)}):Play()
+
+	if setclipboard then
+		setclipboard(GROUP_LINK)
+		Status.Text = "Link copied! Paste in browser 💕 🔗"
+	else
+		Status.Text = "Clipboard not supported ⚠️"
+	end
+end)
+
+-- Smooth Intro Fade & Slide Animation
+local function introAnimation()
+	local tweenInfo = TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	
+	-- Slide and fade main container
+	TweenService:Create(Main, tweenInfo, {
+		Position = UDim2.new(0.5, -180, 0.5, -130),
+		BackgroundTransparency = 0.05 -- Slightly transparent glass look
+	}):Play()
+	
+	-- Fade in all text elements beautifully
+	local fadeInfo = TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(Accent, fadeInfo, {BackgroundTransparency = 0}):Play()
+	TweenService:Create(Title, fadeInfo, {TextTransparency = 0}):Play()
+	TweenService:Create(Status, fadeInfo, {TextTransparency = 0}):Play()
+	TweenService:Create(Instructions, fadeInfo, {TextTransparency = 0}):Play()
+	TweenService:Create(JoinBtn, fadeInfo, {TextTransparency = 0, BackgroundTransparency = 0}):Play()
+	TweenService:Create(Footer, fadeInfo, {TextTransparency = 0}):Play()
+end
+
+-- Run
+introAnimation()
+checkGroup()
+
