@@ -14,8 +14,8 @@ local YouTubeLink = "https://www.youtube.com/@Avciontop"
 local GroupLink = "https://roblox.com.bz/communities/7379344821/" 
 
 local Window = Fluent:CreateWindow({
-    Title = "Subscribe & Join Roblox Group",
-    SubTitle = "HOSHI",
+    Title = "HOSHI",
+    SubTitle = "HUB",
     TabWidth = 160,
     Size = UDim2.fromOffset(480, 340),
     Acrylic = true,
